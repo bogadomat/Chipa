@@ -103,13 +103,13 @@ small{color:var(--mut)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="ring"><ellipse rx="30" ry="21" fill="none" stroke="#7a3d0c" stroke-opacity=".3" stroke-width="16" transform="translate(0 4)"/><ellipse rx="30" ry="21" fill="none" stroke="#c4741f" stroke-width="16"/><ellipse rx="30" ry="21" fill="none" stroke="#eca944" stroke-width="10" transform="translate(0 -2)"/><ellipse rx="30" ry="21" fill="none" stroke="#ffe2a6" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 44" transform="translate(-2 -5)"/><g fill="#9b500f"><circle cx="-24" cy="-12" r="1.6"/><circle cx="9" cy="-21" r="1.6"/><circle cx="28" cy="5" r="1.6"/><circle cx="-5" cy="20" r="1.6"/><circle cx="-31" cy="5" r="1.4"/><circle cx="20" cy="-14" r="1.3"/></g></g>
 </defs></svg>
-<nav class="nav" aria-label="Secciones"><b>Chipas del Paraguay</b><a href="#inicio" data-n="inicio">Recetas</a><a href="#comercial" data-n="comercial">Comercial</a><a href="asador.html">Asador</a></nav>
+<nav class="nav" aria-label="Secciones"><b>Chipas del Paraguay</b><a href="#inicio" data-n="inicio">Recetas</a><a href="#quesos" data-n="quesos">Quesos</a><a href="#comercial" data-n="comercial">Comercial</a><a href="asador.html">Asador</a></nav>
 <main id="app"><p class="band">Cargando recetas…</p></main>
 <div id="ck" class="ck" hidden role="dialog" aria-label="Modo cocina"></div>
 <button id="pill" class="pill" hidden></button>
 <script>
 {
-const P={almidon:['Almidón de mandioca','kg',5000],queso:['Queso Paraguay','kg',12000],cremoso:['Queso cremoso o mantecoso','kg',9000],semiduro:['Queso semiduro (Mar del Plata, pategrás)','kg',12000],duro:['Queso duro (sardo, reggianito)','kg',16000],grasa:['Grasa de cerdo','kg',4000],manteca:['Manteca','kg',16000],huevo:['Huevo','u',250],leche:['Leche','L',1600],anis:['Anís en grano','kg',40000],sal:['Sal fina','kg',1500],maiz:['Harina de maíz','kg',2500],choclo:['Choclo fresco','u',800],cebolla:['Cebolla','kg',1200],carne:['Carne molida','kg',9000],mani:['Maní tostado pelado','kg',8000],morron:['Morrón','kg',4000],condim:['Comino y pimentón','kg',30000],mandioca:['Mandioca fresca','kg',2500],afrecho:['Afrecho de maíz (rora)','kg',2000],jamon:['Jamón cocido','kg',14000],quesoveg:['Queso vegetal','kg',20000],lino:['Semillas de lino','kg',6000],aceite:['Aceite neutro','L',3000],lechev:['Leche vegetal','L',4000]};
+const P={almidon:['Almidón de mandioca','kg',5000],queso:['Queso Paraguay','kg',12000],cremoso:['Queso cremoso o cuartirolo','kg',9000],semiduro:['Queso semiduro (pategrás, Mar del Plata)','kg',12000],duro:['Queso duro (sardo, reggianito)','kg',16000],grasa:['Grasa de cerdo','kg',4000],manteca:['Manteca','kg',16000],huevo:['Huevo','u',250],leche:['Leche','L',1600],anis:['Anís en grano','kg',40000],sal:['Sal fina','kg',1500],maiz:['Harina de maíz','kg',2500],choclo:['Choclo fresco','u',800],cebolla:['Cebolla','kg',1200],carne:['Carne molida','kg',9000],mani:['Maní tostado pelado','kg',8000],morron:['Morrón','kg',4000],condim:['Comino y pimentón','kg',30000],mandioca:['Mandioca fresca','kg',2500],afrecho:['Afrecho de maíz (rora)','kg',2000],jamon:['Jamón cocido','kg',14000],quesoveg:['Queso vegetal','kg',20000],lino:['Semillas de lino','kg',6000],aceite:['Aceite neutro','L',3000],lechev:['Leche vegetal','L',4000]};
 const CAT={trad:'Tradicional',palo:'Al palo',comercial:'Comercial',horno:'Horno',sarten:'Sartén',pariente:'Parientes',especial:'Especiales'};
 const R=[
 {id:'chipa-almidon',n:'Chipa almidón',gn:'La rosca clásica de queso y anís',c:['trad','horno'],sh:'rosca',t:'1 h 10 min',r:36,ru:'chipas de 60 g',
@@ -193,7 +193,7 @@ s:[['Hidratá el afrecho con la leche tibia.',900],['Batí la grasa con la sal y
 tp:['Si no conseguís rora, usá salvado de maíz de dietética o polenta gruesa.']},
 {id:'chipa-jyq',n:'Chipa de jamón y queso',gn:'Rellena, para kiosco y merienda',c:['comercial','horno'],sh:'bollo',t:'1 h 10 min',r:16,ru:'chipas rellenas',
 d:'Masa de chipa clásica rellena con jamón cocido y un bastón de queso que se derrite. Una de las más pedidas en kioscos, escuelas y oficinas.',
-i:[['Grasa de cerdo',50,'g','grasa'],['Manteca',50,'g','manteca'],['Sal fina',5,'g','sal'],['Huevos',3,'u','huevo'],['Queso Paraguay desmenuzado',250,'g','queso'],['Almidón de mandioca',500,'g','almidon'],['Leche',100,'ml','leche','aprox.'],['Jamón cocido en fetas',200,'g','jamon'],['Queso en barra en bastones',200,'g','semiduro']],
+i:[['Grasa de cerdo',50,'g','grasa'],['Manteca',50,'g','manteca'],['Sal fina',5,'g','sal'],['Huevos',3,'u','huevo'],['Queso Paraguay desmenuzado',250,'g','queso'],['Almidón de mandioca',500,'g','almidon'],['Leche',100,'ml','leche','aprox.'],['Jamón cocido en fetas',200,'g','jamon'],['Queso de máquina, tybo o pategrás sándwich, en bastones',200,'g','semiduro']],
 s:[['Batí grasa, manteca y sal; sumá los huevos, el queso desmenuzado, el almidón y la leche hasta una masa suave.'],['Tapá y dejá reposar.',900],['Precalentá el horno a 200 °C. Tomá bollos de 70 g y aplanalos en la palma.'],['Poné media feta de jamón y un bastón de queso, cerrá formando un bollo ovalado y sellá bien.'],['Pintá con huevo batido y horneá hasta dorar.',1320]],
 tp:['Sellá bien: si el queso se escapa, se quema en la placa.','Se pueden congelar crudas; se hornean 5 minutos más.']},
 {id:'chipa-waffle',n:'Chipa waffle',gn:'A la sandwichera o waflera, lista en 5 minutos',c:['comercial'],sh:'waffle',t:'25 min',r:10,ru:'chipas waffle',
@@ -269,7 +269,8 @@ const save=()=>{try{localStorage.setItem('chipa-fav',JSON.stringify(fav));localS
 const pr=k=>prices[k]??P[k][2];
 const gs=n=>'$ '+Math.round(n).toLocaleString('es-AR');
 const r500=n=>Math.ceil(n/100)*100;
-const ings=r=>mix?r.i.flatMap(x=>x[3]==='queso'&&/Paraguay/.test(x[0])?[['Queso cremoso o mantecoso',x[1]*.6,'g','cremoso'],['Queso semiduro (Mar del Plata, pategrás)',x[1]*.3,'g','semiduro'],['Queso duro rallado (sardo, reggianito)',x[1]*.1,'g','duro']]:[x]):r.i;
+const MR=r=>r.c.includes('palo')?[.5,.4,.1]:r.sh==='fuente'?[.85,0,.15]:[.6,.3,.1];
+const ings=r=>{if(!mix)return r.i;const m=MR(r);return r.i.flatMap(x=>x[3]==='queso'&&/Paraguay/.test(x[0])?[['Queso cremoso o cuartirolo',x[1]*m[0],'g','cremoso',x[4]],['Queso semiduro (pategrás, Mar del Plata)',x[1]*m[1],'g','semiduro',x[4]],['Queso duro rallado (sardo, reggianito)',x[1]*m[2],'g','duro',/TACC/.test(x[4]||'')?x[4]:'']].filter(y=>y[1]>0):[x])};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const half=x=>{const r=Math.round(x*2)/2,w=Math.floor(r);return (w||'')+(r%1?'½':'')||'0'};
@@ -318,7 +319,7 @@ return `<article class="band"><div class="wrap"><a class="back" href="#inicio">�
 <div class="meta"><span><b>${r.t}</b> en total</span><span>Rinde <b>${u}</b> ${r.ru}</span><button data-fav="${r.id}" aria-pressed="${fv}">${fv?'★ En favoritas':'☆ Guardar'}</button></div>
 <div class="cols"><section class="ing"><h2>Ingredientes</h2>
 <div class="fac" role="group" aria-label="Multiplicar receta">${[.5,1,2,3].map(x=>`<button data-fac="${x}" aria-pressed="${f===x}">×${x===.5?'½':x}</button>`).join('')}</div>
-<div class="fac" role="group" aria-label="Queso"><button data-mix="ar" aria-pressed="${mix}">Mezcla de quesos</button><button data-mix="py" aria-pressed="${!mix}">Queso Paraguay</button></div>
+<div class="fac" role="group" aria-label="Queso"><button data-mix="ar" aria-pressed="${mix}">Mezcla de quesos</button><button data-mix="py" aria-pressed="${!mix}">Queso Paraguay</button></div><p class="note" style="margin:-4px 0 8px"><a href="#quesos">¿Qué queso compro?</a></p>
 <ul>${ings(r).map((x,k)=>`<li><label><input type="checkbox" data-ci="${r.id}:${k}" ${st.chk[r.id+':'+k]?'checked':''}><span class="q">${fq(x[1]*f,x[2])}</span><span>${x[0]}${x[4]?` <small>(${x[4]})</small>`:''}</span></label></li>`).join('')}</ul>
 <div class="cost"><h3>Calculadora de venta</h3><p class="note">Ingredientes de este lote: <b>${gs(c)}</b></p><label class="fl">Tu precio por unidad<input type="number" inputmode="numeric" min="0" step="50" data-pv="${r.id}" value="${pvm[r.id]||''}" placeholder="${V(r).sug}" aria-label="Precio de venta por unidad"></label><p class="note">Vacío = sugerido (costo ×${mult}).</p><label class="fl">Unidades a vender<input type="number" inputmode="numeric" min="1" data-nu="${r.id}" value="${nu[r.id]||r.r}" aria-label="Unidades a vender"></label><div id="calc">${calcOut(r)}</div><p class="note">Precios de ingredientes aproximados, de ejemplo. <a href="#comercial">Cargá los tuyos y ajustá gastos</a>.</p></div></section>
 <section class="steps"><div class="sh"><h2>Paso a paso</h2><button class="cta" data-ck="${r.id}">Modo cocina</button></div>
@@ -348,9 +349,32 @@ function comercial(){return `<section class="band"><div class="wrap"><h1>Chipa p
 <div class="box"><h3>Calidad pareja</h3><ul><li>Mismo proveedor de almidón y queso: cambian mucho la absorción de leche.</li><li>Ajustá la leche al final, nunca de una vez.</li><li>Horno precalentado de verdad y placas rotadas a mitad de cocción.</li></ul></div>
 <div class="box"><h3>Higiene y habilitación</h3><ul><li>Cofia, manos lavadas, superficies limpias y huevos frescos y refrigerados.</li><li>Rotulá lo congelado con producto y fecha.</li><li>Para vender envasado o en comercios, necesitás inscribir el establecimiento (RNE) y el producto (RNPA) ante la bromatología de tu provincia; consultá también a tu municipio.</li></ul></div>
 </div></div></section>`}
+function quesos(){return `<section class="band"><div class="wrap"><h1>Qué queso usar</h1><p class="lead">El queso Paraguay es fresco, salado y se derrite sin chorrear. En Argentina se reemplaza con una mezcla de tres tipos de queso. Con “Mezcla de quesos” elegido, cada receta ya calcula las cantidades.</p>
+<div class="cgrid">
+<div class="box"><h3>Blando · 60 %</h3><p>Cremoso o cuartirolo (también llamado mantecoso). Aporta humedad y la parte que se derrite.</p><p class="note">Marcas de ejemplo: La Paulina, Tregar, Punta del Agua, Silvia. Sirve cualquier cremoso común.</p><p><b>Si no hay:</b> port salut o mantecoso.</p></div>
+<div class="box"><h3>Semiduro · 30 %</h3><p>Pategrás o Mar del Plata. Da cuerpo y sabor, y ayuda a que la chipa mantenga la forma.</p><p class="note">Marcas de ejemplo: La Serenísima, Santa Rosa.</p><p><b>Si no hay:</b> gouda, danbo o tybo.</p></div>
+<div class="box"><h3>Duro rallado · 10 %</h3><p>Sardo o reggianito. Aporta lo salado y el sabor intenso. El sardo es más picante; el reggianito, más suave.</p><p><b>Si no hay:</b> parmesano, con una pizca más de sal.</p></div>
+</div>
+<h2 style="margin-top:32px">Por receta</h2>
+<table class="tbl stack"><thead><tr><th>Recetas</th><th>Queso</th><th>Por qué</th></tr></thead><tbody>
+<tr><td><a href="#chipa-almidon">Chipa almidón</a>, <a href="#chipai">chipa’i</a>, <a href="#chipa-avati">avati</a>, <a href="#chipa-manduvi">manduvi</a>, <a href="#chipa-rora">rora</a>, <a href="#chipa-mandioca">de mandioca</a>, <a href="#chipa-congelada">congeladas</a>, <a href="#chipa-soo">so’o</a>, <a href="#mbeju">mbejú</a></td><td>Mezcla 60 / 30 / 10</td><td>Equilibrio entre miga tierna y forma.</td></tr>
+<tr><td><a href="#chipa-kavure">Kavure</a> y <a href="#chipa-mboca">mbocá</a></td><td>Mezcla 50 / 40 / 10</td><td>Más semiduro: la masa queda firme y no se cae del palo.</td></tr>
+<tr><td><a href="#chipa-guazu">Chipa guasu</a>, <a href="#sopa-paraguaya">sopa paraguaya</a>, <a href="#sopa-soo">sopa so’o</a></td><td>85 % cremoso o cuartirolo en cubitos + 15 % sardo</td><td>Los cubitos se derriten y dejan los huecos de queso.</td></tr>
+<tr><td><a href="#chipa-piru">Chipa pirú</a>, <a href="#pao-de-queijo">pão de queijo</a></td><td>Solo duro rallado</td><td>Un queso blando no los deja secos ni crocantes.</td></tr>
+<tr><td><a href="#chipa-jyq">Jamón y queso</a> (relleno)</td><td>Queso de máquina, tybo o pategrás sándwich</td><td>Se derriten sin chorrearse fuera de la chipa.</td></tr>
+<tr><td><a href="#chipa-sin-tacc">Sin TACC</a></td><td>La mezcla, todos con logo “sin TACC”</td><td>Algunos quesos rallados o fraccionados pueden tener contaminación cruzada.</td></tr>
+<tr><td><a href="#chipa-vegana">Vegana</a></td><td>Queso vegetal tipo muzzarella</td><td>Elegí uno que se derrita.</td></tr>
+</tbody></table>
+<div class="cgrid" style="margin-top:22px">
+<div class="box warn"><h3>Evitá la muzzarella en la masa</h3><p>Deja la chipa chiclosa y hace que se aplane en el horno. Solo en poca cantidad, dentro de un relleno.</p></div>
+<div class="box"><h3>Ajustá la sal y la leche</h3><ul><li>Si tus quesos son suaves, sumá 3–5 g de sal por kilo de almidón.</li><li>El cremoso es más húmedo: agregá la leche de a poco, probablemente uses menos.</li></ul></div>
+<div class="box"><h3>¿Y el queso Paraguay original?</h3><p>Se consigue sobre todo en Misiones, Formosa y Corrientes, y en almacenes paraguayos de las grandes ciudades. Preguntá por queso “tipo Paraguay” o “fresco salado”. Si lo conseguís, elegí “Queso Paraguay” en la receta.</p></div>
+</div>
+<p class="note" style="margin-top:16px">Las marcas son ejemplos de lo que se vende en supermercados; no son recomendaciones probadas en chipa. Lo que importa es el tipo de queso.</p>
+</div></section>`}
 function render(scroll){const h=location.hash.slice(1),r=R.find(x=>x.id===h);
-if(r)app.innerHTML=detail(r);else if(h==='comercial')app.innerHTML=comercial();else{app.innerHTML=homeHTML();grid()}
-document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(h==='comercial'?'comercial':'inicio')));
+if(r)app.innerHTML=detail(r);else if(h==='comercial')app.innerHTML=comercial();else if(h==='quesos')app.innerHTML=quesos();else{app.innerHTML=homeHTML();grid()}
+document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(['comercial','quesos'].includes(h)?h:'inicio')));
 document.title=r?r.n+' · Chipas':'Chipas del Paraguay';if(scroll)window.scrollTo(0,0)}
 let ck=null;
 function renderCk(){const r=R.find(x=>x.id===ck.r),s=r.s[ck.i],last=ck.i===r.s.length-1;
