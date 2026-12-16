@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chipas del Paraguay</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4b400">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, de cocina de casa y de chipería de ruta, práctica para usar con las manos en la masa
+IDEA: el canasto de la chipera: cada receta es una ficha que se saca del canasto
+PICTURE: canasto tejido con roscas doradas sobre hoja de banano
+COLOUR: amarillo choclo dominante, marrón corteza de tinta, verde hoja de acento
+TYPE: Rubik 700 títulos + Nunito Sans; LAYOUT: banda amarilla, filtros, grilla de fichas; detalle a dos columnas que se apilan */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#17100a);--ink:light-dark(#2b1a0e,#f6ead6);--mut:light-dark(#6d5843,#c2b097);--corn:light-dark(#f4b400,#33240f);--cink:light-dark(#2b1a0e,#ffd35c);--card:light-dark(#ffffff,#231910);--line:light-dark(#ecdcbf,#3b2c1c);--leaf:light-dark(#1d6a38,#78d091);--crust:light-dark(#a8540f,#ef9f4f);--soft:light-dark(#fff3cf,#2c2012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:24px;margin-bottom:12px}h3{font-size:18px;margin:22px 0 8px}
+a{color:var(--leaf)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:5;background:var(--corn);color:var(--cink);display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);border-bottom:1px solid #0002;flex-wrap:wrap}
+.nav b{font-family:Rubik;font-size:19px;margin-right:auto}
+.nav a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700}
+.nav a.on{background:var(--cink);color:var(--corn)}
+.hero{background:var(--corn);color:var(--cink);padding-top:12px;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero p{font-size:17px;max-width:52ch;margin:14px 0 22px}
+.hero svg{width:100%;height:auto;display:block;max-height:300px}
+.search{display:flex;gap:8px;margin-bottom:28px}
+.search input{flex:1;min-height:50px;border-radius:14px;border:0;padding:0 16px;font-size:16px;background:var(--card);box-shadow:0 2px 0 #0002}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chips button[aria-pressed=true],.fac button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;color:inherit;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card svg,.dico svg{width:72px;height:72px;background:var(--soft);border-radius:16px}
+.card h3{margin:2px 0 4px;font-size:19px}.card p{margin:0;color:var(--mut);font-size:14px}
+.card .m{margin-top:8px;font-size:13px;color:var(--crust);font-weight:700}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.back{display:inline-block;margin-bottom:18px;font-weight:700}
+.dh{display:flex;gap:16px;align-items:center}
+.tags{margin:0 0 6px;font-size:13px;color:var(--crust);font-weight:700}
+.gn{margin:6px 0 0;color:var(--mut);font-size:17px}
+.lead{font-size:17px;max-width:68ch;margin:18px 0}
+.meta{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ing{background:var(--soft);border-radius:20px;padding:20px}
+.fac{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.fac button{padding:0 14px}
+.ing ul{list-style:none;padding:0;margin:0}
+.ing li{border-bottom:1px dashed var(--line)}
+.ing label{display:flex;gap:10px;align-items:baseline;padding:10px 0;cursor:pointer}
+.ing input{width:20px;height:20px;accent-color:var(--leaf);transform:translateY(4px)}
+.ing input:checked~span{opacity:.45;text-decoration:line-through}
+.q{font-weight:700;white-space:nowrap;min-width:5.2em}
+small{color:var(--mut)}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 2px;font-weight:700}.fl input{width:130px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);padding:0 10px;text-align:right;font-size:16px}.gan{color:var(--leaf);font-weight:700}.neg{color:#d23a2a}.res{font-size:16px;margin:12px 0 4px}.cost .tbl th,.cost .tbl td{padding:8px 4px}
+.lbl{white-space:pre-wrap;background:var(--soft);border:1.5px dashed var(--crust);border-radius:14px;padding:16px;font:14px/1.5 "Nunito Sans",sans-serif;margin:0 0 10px}select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:inherit;padding:0 8px;max-width:60%}
+.cost{margin-top:18px;padding:14px;border-radius:14px;background:var(--card);font-size:15px}.cost h3{margin:0 0 6px}.cost p{margin:4px 0}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.sh h2{margin:0}
+.cta{background:var(--leaf);color:#fff;border-color:var(--leaf);font-weight:700}
+:root[data-theme=dark] .cta{color:#10200f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cta{color:#10200f}}
+.steps ol{list-style:none;counter-reset:s;padding:0;margin:0}
+.steps ol>li{counter-increment:s;position:relative;padding:14px 0 14px 52px;border-bottom:1px solid var(--line)}
+.steps ol>li::before{content:counter(s);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--corn);color:var(--cink);font:700 17px/36px Rubik;text-align:center}
+.steps li p{margin:0}
+.tmb{margin-top:8px;min-height:38px;font-size:14px;font-weight:700;color:var(--crust);display:inline-flex;gap:6px;align-items:center}
+.tips{padding-left:20px;margin:0}.tips li{margin:6px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.tbl .n{text-align:right;white-space:nowrap}
+.tbl input{width:120px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 10px;text-align:right;font-size:16px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px}
+.box{background:var(--soft);border-radius:18px;padding:18px}.box h3{margin-top:0}.box ul{padding-left:18px;margin:0}
+.note{font-size:13px;color:var(--mut)}
+.ck{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto}
+.ckin{max-width:760px;margin:0 auto;padding:20px max(5vw,16px) 40px;min-height:100%;display:flex;flex-direction:column}
+.ckt{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:10px}
+.ckn{margin:24px 0 8px;color:var(--crust);font-weight:700}
+.bar{height:8px;border-radius:9px;background:var(--line)}.bar i{display:block;height:100%;border-radius:9px;background:var(--leaf);transition:width .3s}
+.cks{font-size:clamp(22px,4.5vw,32px);line-height:1.35;margin:28px 0;flex:1}
+.ckb{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:20px}.ckb button,.big{min-height:56px;font-size:17px}
+.pill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);border:0;padding:10px 20px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px #0004;max-width:calc(100vw - 24px)}
+.pill b{font:700 22px Rubik;font-variant-numeric:tabular-nums}.pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.done{background:var(--leaf);color:#fff}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hgrid{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:190px}.pill small{display:none}.tbl{font-size:14px}.dico svg{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="ring"><ellipse rx="30" ry="21" fill="none" stroke="#7a3d0c" stroke-opacity=".3" stroke-width="16" transform="translate(0 4)"/><ellipse rx="30" ry="21" fill="none" stroke="#c4741f" stroke-width="16"/><ellipse rx="30" ry="21" fill="none" stroke="#eca944" stroke-width="10" transform="translate(0 -2)"/><ellipse rx="30" ry="21" fill="none" stroke="#ffe2a6" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 44" transform="translate(-2 -5)"/><g fill="#9b500f"><circle cx="-24" cy="-12" r="1.6"/><circle cx="9" cy="-21" r="1.6"/><circle cx="28" cy="5" r="1.6"/><circle cx="-5" cy="20" r="1.6"/><circle cx="-31" cy="5" r="1.4"/><circle cx="20" cy="-14" r="1.3"/></g></g>
+</defs></svg>
+<nav class="nav" aria-label="Secciones"><b>Chipas del Paraguay</b><a href="#inicio" data-n="inicio">Recetas</a><a href="#comercial" data-n="comercial">Comercial</a><a href="asador.html">Asador</a></nav>
+<main id="app"><p class="band">Cargando recetas…</p></main>
+<div id="ck" class="ck" hidden role="dialog" aria-label="Modo cocina"></div>
+<button id="pill" class="pill" hidden></button>
+<script>
+{
+const P={almidon:['Almidón de mandioca','kg',5000],queso:['Queso Paraguay','kg',12000],cremoso:['Queso cremoso o mantecoso','kg',9000],semiduro:['Queso semiduro (Mar del Plata, pategrás)','kg',12000],duro:['Queso duro (sardo, reggianito)','kg',16000],grasa:['Grasa de cerdo','kg',4000],manteca:['Manteca','kg',16000],huevo:['Huevo','u',250],leche:['Leche','L',1600],anis:['Anís en grano','kg',40000],sal:['Sal fina','kg',1500],maiz:['Harina de maíz','kg',2500],choclo:['Choclo fresco','u',800],cebolla:['Cebolla','kg',1200],carne:['Carne molida','kg',9000],mani:['Maní tostado pelado','kg',8000],morron:['Morrón','kg',4000],condim:['Comino y pimentón','kg',30000]};
+const CAT={trad:'Tradicional',palo:'Al palo',comercial:'Comercial',horno:'Horno',sarten:'Sartén',pariente:'Parientes'};
+const R=[
+{id:'chipa-almidon',n:'Chipa almidón',gn:'La rosca clásica de queso y anís',c:['trad','horno'],sh:'rosca',t:'1 h 10 min',r:36,ru:'chipas de 60 g',
+d:'La chipa de todos los días: almidón de mandioca, queso Paraguay, grasa y anís, horneada hasta dorar. Es la que se vende en rutas y terminales, y la que se hornea en tatakua para Semana Santa.',
+i:[['Grasa de cerdo',100,'g','grasa'],['Manteca',100,'g','manteca'],['Sal fina',10,'g','sal'],['Huevos',5,'u','huevo'],['Queso Paraguay desmenuzado',500,'g','queso'],['Anís en grano',8,'g','anis','1 cda'],['Almidón de mandioca',1000,'g','almidon'],['Leche',200,'ml','leche','aprox., según absorba']],
+s:[['Batí la grasa y la manteca a temperatura ambiente con la sal, hasta lograr una crema clara y liviana.'],['Agregá los huevos de a uno, batiendo bien entre cada uno.'],['Sumá el queso Paraguay desmenuzado con las manos y el anís. Mezclá hasta integrar.'],['Incorporá el almidón de a poco, frotando la mezcla entre las palmas. Al principio queda arenosa: es normal.'],['Agregá la leche de a chorritos y amasá hasta tener una masa suave, que no se pegue ni se agriete al doblarla.',600],['Tapá la masa con un repasador y dejala reposar.',900],['Precalentá el horno a 220 °C. Tomá porciones de 60 g, hacé cordones de unos 15 cm y cerralos en rosca. Ubicalos sobre hoja de banano o placa enmantecada, separados 3 cm.'],['Horneá en la parte media hasta que estén bien doradas y la base suene hueca al golpearla.',1380],['Dejá entibiar sobre rejilla. Se disfrutan tibias y el mismo día.',300]],
+tp:['Si la masa se agrieta al formar, le falta leche; si se pega a las manos, le falta almidón.','Si no conseguís queso Paraguay, mezclá un queso fresco salado (o cremoso) con un 20 % de queso duro rallado para ganar sabor.','En tatakua: cuando las paredes están blancas de calor, se barren las brasas a un costado y se hornea con la boca tapada unos 15–20 minutos.'],
+v:['Chipa’i: bolitas de 15 g, 12–14 min de horno. Para cóctel y cumpleaños.','Más intensa: reemplazá 150 g del queso fresco por queso Paraguay curado.','Sin anís, para los más chicos.']},
+{id:'chipa-guazu',n:'Chipa guasu',gn:'Chipa guazú: pastel de choclo fresco y queso',c:['trad','horno'],sh:'fuente',t:'1 h 20 min',r:12,ru:'porciones',
+d:'La “chipa grande”: húmeda, de choclo fresco rallado, con trozos de queso que se derriten. Prima de la sopa paraguaya, pero con choclo en lugar de harina de maíz. Infaltable en asados y fiestas.',
+i:[['Manteca',100,'g','manteca'],['Cebolla picada fina',300,'g','cebolla','2 medianas'],['Choclos frescos',6,'u','choclo','≈ 800 g de granos'],['Leche',250,'ml','leche'],['Huevos',4,'u','huevo'],['Queso Paraguay',300,'g','queso','en cubitos'],['Sal fina',8,'g','sal']],
+s:[['Precalentá el horno a 180 °C y enmantecá una fuente de 30 × 20 cm.'],['Rehogá la cebolla en la mitad de la manteca, a fuego bajo y sin dorar.',480],['Desgraná los choclos y procesá los granos con la leche en pulsos cortos: debe quedar con textura, no un puré liso.'],['Batí los huevos con la sal y el resto de la manteca derretida.'],['Uní choclo, huevos, cebolla y queso. Mezclá con cuchara, sin batir.'],['Volcá en la fuente y horneá hasta que esté firme y dorada; un palillo debe salir limpio.',3300],['Dejá reposar antes de cortar, así las porciones salen enteras.',600]],
+tp:['Usá choclo tierno y lechoso; si está seco, sumá 50–100 ml más de leche.','Con choclo congelado (800 g) sale muy bien: descongelalo y escurrilo antes.','Que el queso quede en trocitos y no rallado: es lo que da los “ojos” de queso derretido.'],
+v:['Con 200 g de zapallo rallado: más dulce y anaranjada.','Estilo comercial: sumá 100 g de harina de maíz para que quede más firme y fácil de porcionar.']},
+{id:'chipa-soo',n:'Chipa so’o',gn:'Chipa rellena de carne',c:['trad','horno'],sh:'bollo',t:'1 h 30 min',r:16,ru:'chipas rellenas',
+d:'So’o quiere decir carne en guaraní: la masa de chipa envuelve un relleno de carne molida bien condimentada con huevo duro. Clásica de ferias y de la merienda contundente.',
+i:[['Carne molida (relleno)',400,'g','carne'],['Cebolla (relleno)',150,'g','cebolla'],['Morrón (relleno)',80,'g','morron'],['Huevos duros (relleno)',2,'u','huevo'],['Comino y pimentón',3,'g','condim'],['Grasa de cerdo',50,'g','grasa'],['Manteca',50,'g','manteca'],['Sal fina',9,'g','sal','4 g al relleno'],['Huevos (masa)',3,'u','huevo'],['Queso Paraguay',250,'g','queso'],['Anís en grano',4,'g','anis'],['Almidón de mandioca',500,'g','almidon'],['Leche',100,'ml','leche','aprox.']],
+s:[['Relleno: rehogá la cebolla y el morrón picados chico hasta que estén tiernos.',300],['Sumá la carne y cociná, rompiéndola, hasta que pierda el color rosado. Condimentá con comino, pimentón y 4 g de sal.',600],['Dejá enfriar el relleno por completo y recién ahí agregá el huevo duro picado.'],['Masa: batí grasa, manteca y sal; sumá los huevos, el queso, el anís y el almidón. Agregá leche hasta tener una masa suave.'],['Tapá y dejá reposar la masa.',900],['Precalentá el horno a 200 °C. Tomá bollos de 70 g, aplanalos en la palma, poné una cucharada de relleno y cerrá en forma ovalada, sellando con los dedos húmedos.'],['Horneá hasta dorar.',1500]],
+tp:['El relleno tiene que estar frío y seco; si está jugoso, la masa se moja y se abre en el horno.','Pintá con huevo batido antes de hornear para un dorado parejo.'],
+v:['Con pollo desmenuzado y cebolla de verdeo.','Con queso y cebolla de verdeo, sin carne.']},
+{id:'chipa-kavure',n:'Chipa kavure',gn:'Kaburé: chipa asada al palo en el fogón',c:['trad','palo'],sh:'palo',t:'50 min',r:12,ru:'kavure',
+d:'Chipa de fogón: la masa se enrosca en un palo verde y se asa girándola sobre las brasas. Sale crocante por fuera, tierna por dentro y con el hueco del palo. De campamento, carneada y noche de San Juan.',
+i:[['Grasa de cerdo',60,'g','grasa'],['Sal fina',6,'g','sal'],['Huevos',2,'u','huevo'],['Queso Paraguay desmenuzado',300,'g','queso'],['Almidón de mandioca',500,'g','almidon'],['Leche',100,'ml','leche','aprox.']],
+s:[['Prepará palos verdes de madera no resinosa (guayabo, por ejemplo) de 1,5–2 cm de grosor y unos 60 cm de largo. Pelá la punta y mojalos para que no se quemen.'],['Batí la grasa con la sal, sumá los huevos y el queso desmenuzado, y luego el almidón frotando con las manos.'],['Agregá la leche de a poco: la masa tiene que quedar más firme que la de chipa común, para que no se caiga del palo.'],['Dejá reposar la masa tapada mientras se hacen las brasas.',600],['Prepará brasas parejas y sin llama.'],['Tomá unos 80 g de masa, hacé un cordón y enroscalo en espiral en la punta del palo, apretando bien.'],['Asá a 15–20 cm de la brasa, girando sin parar, hasta que esté dorada y crocante.',600],['Retirá la chipa girándola suavemente. Se come en el momento.']],
+tp:['Si se dora enseguida, está muy cerca: queda cruda por dentro. Calor moderado y paciencia.','Si la masa se resbala del palo, sumale una cucharada de almidón.'],
+v:['Con 100 g de harina de maíz en lugar de parte del almidón: más crocante.','Los nombres kavure y mbocá se usan distinto según la zona; mirá también la receta de chipa mbocá.']},
+{id:'chipa-mboca',n:'Chipa mbocá',gn:'Cilindro de chipa hueco, asado al palo',c:['trad','palo'],sh:'palo',t:'50 min',r:10,ru:'chipas',
+d:'La masa cubre el palo en una capa pareja y gruesa, y al retirarla queda un tubo hueco, como un caño (mboka es “arma de fuego” en guaraní). Masa un poco más rica en grasa que el kavure.',
+i:[['Manteca',60,'g','manteca'],['Grasa de cerdo',40,'g','grasa'],['Sal fina',6,'g','sal'],['Huevos',2,'u','huevo'],['Queso Paraguay desmenuzado',250,'g','queso'],['Anís en grano',4,'g','anis','opcional'],['Almidón de mandioca',500,'g','almidon'],['Leche',120,'ml','leche','aprox.']],
+s:[['Prepará palos verdes y pelados de 2–3 cm de grosor; mojalos antes de usar.'],['Batí manteca, grasa y sal; sumá huevos, queso y anís, y después el almidón.'],['Agregá leche hasta una masa suave pero firme, que se pueda estirar sin quebrarse.'],['Dejá reposar tapada.',600],['Aplaná 90 g de masa en un rectángulo de 1 cm de espesor y envolvé la punta del palo formando un cilindro de 15 cm. Sellá la unión y los bordes.'],['Asá sobre brasas moderadas girando constantemente, hasta dorar parejo.',720],['Retirá con cuidado deslizando el cilindro. Se puede rellenar el hueco con queso fresco.']],
+tp:['Untá la punta del palo con un poco de grasa para que la chipa salga entera.'],
+v:['Al horno de barro, apoyando los palos sobre los bordes de una asadera.']},
+{id:'chipa-manduvi',n:'Chipa manduvi',gn:'Chipa de maní',c:['trad','horno'],sh:'bollo',t:'1 h 15 min',r:34,ru:'chipas de 50 g',
+d:'Con maní tostado y molido: sabor a tostado, miga más rústica y un aroma inconfundible. Manduvi es maní en guaraní.',
+i:[['Maní tostado pelado, molido fino',300,'g','mani'],['Grasa de cerdo',80,'g','grasa'],['Sal fina',7,'g','sal'],['Huevos',3,'u','huevo'],['Queso Paraguay',250,'g','queso'],['Harina de maíz',250,'g','maiz'],['Almidón de mandioca',500,'g','almidon'],['Leche',180,'ml','leche','aprox.']],
+s:[['Si el maní está crudo, tostalo en sartén moviendo siempre, pelalo frotándolo y molelo fino.',600],['Batí la grasa con la sal y los huevos.'],['Sumá queso, maní, harina de maíz y almidón; integrá frotando con las manos.'],['Agregá la leche hasta tener una masa suave y amasá unos minutos.',300],['Dejá reposar tapada mientras precalentás el horno a 200 °C.',600],['Formá bollitos alargados de 50 g y ubicalos en placa enmantecada.'],['Horneá hasta dorar.',1500]],
+tp:['No muelas el maní hasta hacerlo pasta: queda aceitoso y la chipa se aplana.'],
+v:['Con una cucharadita de azúcar y anís, para una versión dulzona de merienda.']},
+{id:'chipa-avati',n:'Chipa avati',gn:'Chipa de harina de maíz',c:['trad','horno'],sh:'bollo',t:'1 h 15 min',r:27,ru:'chipas de 60 g',
+d:'Avati es maíz: una chipa más amarilla, rústica y de miga firme, que combina harina de maíz con almidón.',
+i:[['Harina de maíz',500,'g','maiz'],['Leche tibia',250,'ml','leche'],['Grasa de cerdo',100,'g','grasa'],['Sal fina',8,'g','sal'],['Huevos',3,'u','huevo'],['Queso Paraguay',300,'g','queso'],['Anís en grano',6,'g','anis'],['Almidón de mandioca',300,'g','almidon']],
+s:[['Hidratá la harina de maíz con la leche tibia.',600],['Batí la grasa con la sal y los huevos.'],['Sumá la harina hidratada, el queso, el anís y el almidón. Amasá hasta que se una.'],['Precalentá el horno a 200 °C. Formá bollos o roscas de 60 g.'],['Horneá hasta que estén doradas y firmes.',1650]],
+tp:['La hidratación previa evita que la chipa quede arenosa.']},
+{id:'chipa-piru',n:'Chipa pirú',gn:'Chipa seca y crocante, de larga duración',c:['trad','horno','comercial'],sh:'palito',t:'1 h 30 min',r:60,ru:'palitos',
+d:'Pirú es flaco, seco: chipa fina que se hornea lento hasta secarse. Dura semanas en frasco y es ideal para regalar o vender en bolsitas.',
+i:[['Grasa de cerdo',80,'g','grasa'],['Sal fina',4,'g','sal'],['Huevos',2,'u','huevo'],['Queso duro rallado',250,'g','duro'],['Anís en grano',4,'g','anis'],['Almidón de mandioca',500,'g','almidon'],['Leche',100,'ml','leche','aprox.']],
+s:[['Batí la grasa con la sal y sumá los huevos.'],['Agregá el queso rallado, el anís y el almidón; luego la leche hasta tener una masa firme y lisa.'],['Precalentá el horno a 160 °C. Hacé cordones finos (0,8 cm) y cortá palitos de 10 cm, o formá rosquitas chicas.'],['Horneá a 160 °C hasta que estén secas y apenas doradas.',2400],['Apagá el horno y dejalas adentro con la puerta entreabierta para que terminen de secarse.',900],['Enfriá por completo y guardá en frasco o bolsa hermética.']],
+tp:['Tienen que quebrarse con un “crac”; si están blandas al enfriar, volvé al horno 10 minutos.'],
+v:['Con orégano o pimentón en la masa, para picada.']},
+{id:'chipa-correntina',n:'Chipá correntino',gn:'La bolita del litoral argentino',c:['horno'],sh:'bolita',t:'50 min',r:43,ru:'bolitas de 25 g',
+d:'Del otro lado del Paraná, en Corrientes y Misiones, el chipá se hace en bolitas chicas, con queso fresco y duro y manteca. Miga más elástica.',
+i:[['Almidón de mandioca',500,'g','almidon'],['Sal fina',5,'g','sal'],['Manteca pomada',60,'g','manteca'],['Queso fresco o cremoso',200,'g','queso'],['Queso duro rallado',100,'g','duro'],['Huevos',2,'u','huevo'],['Leche',120,'ml','leche','aprox.']],
+s:[['Mezclá el almidón con la sal y frotá con la manteca pomada.'],['Sumá los quesos y los huevos; luego la leche de a poco hasta una masa suave.'],['Dejá reposar tapada y precalentá el horno a 200 °C.',600],['Formá bolitas de 25 g y ubicalas en placa con papel.'],['Horneá hasta que se inflen y doren apenas.',1140]],
+tp:['Recién horneadas se desinflan un poco al enfriar: es normal.']},
+{id:'chipa-comercial',n:'Lote de chipería',gn:'Producción con 5 kg de almidón, para venta',c:['comercial','horno'],sh:'rosca',t:'2 h',r:145,ru:'chipas de 70 g',
+d:'Receta de producción para chipería o reventa, porcionada en 70 g. Pensada para amasadora y horno convector, con la opción de congelar las chipas crudas para hornear a demanda.',
+i:[['Grasa de cerdo',400,'g','grasa'],['Manteca',300,'g','manteca'],['Sal fina',55,'g','sal'],['Huevos',24,'u','huevo'],['Queso Paraguay desmenuzado',2200,'g','queso'],['Anís en grano',40,'g','anis'],['Almidón de mandioca',5000,'g','almidon'],['Leche',1100,'ml','leche','ajustar']],
+s:[['Temperá grasa, manteca y huevos: todo a 20–24 °C antes de empezar.'],['En amasadora o batidora planetaria, cremá grasa, manteca y sal a velocidad media.',240],['Agregá los huevos de a 4, batiendo entre tandas.'],['Pasá a velocidad baja con gancho: sumá queso y anís, y después el almidón en 3 tandas.'],['Agregá el 80 % de la leche y ajustá con el resto hasta una masa lisa.',360],['Reposo tapado.',900],['Porcioná con balanza a 70 g y formá roscas sobre placas con papel.'],['Venta en el día: horno convector a 190 °C (o estático a 220 °C) hasta dorar.',1200],['Para stock: congelá las placas crudas 2 horas, embolsá y rotulá con fecha. Se hornean sin descongelar, 3–5 minutos más.']],
+tp:['Pesá todo, cada vez: la chipa de venta tiene que salir igual todos los días.','Anotá cuántas unidades salen de cada lote para controlar el costo real.','Primero entra, primero sale: usá el stock congelado más antiguo antes.'],
+v:['Chipa’i para eventos: porciones de 20 g, unas 500 unidades por lote, 12–14 min de horno.','Chipa so’o de venta: usá esta masa con el relleno de la receta de chipa so’o.']},
+{id:'chipa-congelada',n:'Chipas congeladas para vender',gn:'Bolitas crudas congeladas que hornea el cliente',c:['comercial'],sh:'bolita',t:'3 h (con congelado)',r:168,ru:'bolitas de 25 g (7 bolsas de 24)',
+d:'Producción de chipas crudas, congeladas una por una y embolsadas, para que el cliente las hornee en su casa sin descongelar. La masa es un poco más firme que la de horno inmediato, para que la bolita mantenga la forma y no se pegue en la bolsa.',
+i:[['Grasa de cerdo',150,'g','grasa'],['Manteca',150,'g','manteca'],['Sal fina',22,'g','sal'],['Huevos',10,'u','huevo'],['Queso Paraguay desmenuzado',1000,'g','queso'],['Anís en grano',15,'g','anis','opcional'],['Almidón de mandioca',2000,'g','almidon'],['Leche',380,'ml','leche','agregar de a poco']],
+s:[['Batí grasa, manteca y sal hasta cremar. Sumá los huevos de a dos.'],['Agregá el queso y el anís, después el almidón, y por último la leche de a poco: tiene que quedar una masa lisa y firme, que no se pegue ni se agriete.'],['Tapá la masa y dejala reposar.',900],['Porcioná con balanza a 25 g y boleá entre las palmas. Ubicá las bolitas en bandejas con papel o film, separadas para que no se toquen.'],['Congelá las bandejas en lo más frío del freezer hasta que las bolitas estén duras como piedra. Así quedan sueltas en la bolsa.',7200],['Embolsá de a 24 (unos 600 g), sacá todo el aire posible y cerrá con selladora o precinto.'],['Rotulá cada bolsa: producto, ingredientes, alérgenos (leche, huevo), peso, fecha de elaboración y vencimiento, “Conservar a −18 °C” y el modo de cocción.'],['Guardá a −18 °C o menos y vendé dentro de los 3 meses. Horneá una bolsa de cada lote como control de calidad.']],
+tp:['Un termómetro de freezer es la mejor inversión: muchos freezers domésticos no llegan a −18 °C.','Nunca vuelvas a congelar chipas que se descongelaron: pierden forma y seguridad.','Para entregar, usá conservadora con hielo o geles; la bolsa tiene que llegar dura.','Tené preparado el texto de la etiqueta en la sección Comercial, con un botón para copiarlo.'],
+v:['Chipa’i de cóctel: 15 g, bolsas de 40 unidades.','Chipa so’o congelada: rellená, congelá en bandeja y embolsá de a 12.','Roscas de 60 g para chiperías y kioscos, en bolsas de 1 kg.']},
+{id:'sopa-paraguaya',n:'Sopa paraguaya',gn:'Pan de maíz, cebolla y queso',c:['pariente','horno'],sh:'fuente',t:'1 h 15 min',r:12,ru:'porciones',
+d:'No es sopa: es un pan húmedo de harina de maíz, cebolla y queso. Siempre comparte mesa con la chipa guasu.',
+i:[['Manteca o grasa',150,'g','manteca'],['Cebolla picada',450,'g','cebolla','3 medianas'],['Sal fina',10,'g','sal'],['Huevos',5,'u','huevo'],['Leche',500,'ml','leche'],['Queso Paraguay',400,'g','queso'],['Harina de maíz',500,'g','maiz']],
+s:[['Rehogá la cebolla en la manteca con la sal hasta que esté transparente. Dejá entibiar.',600],['Batí los huevos y sumá la leche, la cebolla y el queso desmenuzado.'],['Agregá la harina de maíz en lluvia: queda una pasta espesa y húmeda. Dejá reposar mientras calienta el horno a 200 °C.',600],['Volcá en una fuente de 30 × 20 cm enmantecada y horneá hasta dorar.',2700],['Dejá reposar antes de cortar.',600]],
+tp:['Si la mezcla queda muy dura antes de hornear, sumá un chorrito de leche: la sopa tiene que quedar húmeda.']},
+{id:'mbeju',n:'Mbejú',gn:'Torta de almidón y queso a la sartén',c:['pariente','sarten'],sh:'disco',t:'30 min',r:4,ru:'mbejú',
+d:'Almidón, queso y grasa, cocidos en sartén de hierro: crocante afuera y elástico adentro. Compañero clásico del cocido.',
+i:[['Almidón de mandioca',500,'g','almidon'],['Sal fina',6,'g','sal'],['Grasa de cerdo',100,'g','grasa'],['Queso Paraguay desmenuzado',250,'g','queso'],['Leche',120,'ml','leche','aprox.']],
+s:[['Frotá el almidón, la sal y la grasa con las manos hasta lograr una textura arenosa.'],['Sumá el queso y la leche de a poco: tiene que quedar como arena húmeda y suelta, no como masa.'],['Calentá una sartén de hierro a fuego medio, volcá una capa de 1 cm y apretala con una espátula.'],['Cociná hasta que se una y se dore abajo.',240],['Dala vuelta con ayuda de un plato y cociná el otro lado.',180]],
+tp:['Si se desarma al dar vuelta, le falta un poco de leche; si queda chicloso, sobra.']}
+];
+const ICO={
+rosca:'<use href="#ring" transform="translate(32 33) scale(.78)"/>',
+bollo:'<ellipse cx="32" cy="40" rx="24" ry="13" fill="#7a3d0c" opacity=".25"/><ellipse cx="32" cy="36" rx="24" ry="14" fill="#c4741f"/><ellipse cx="31" cy="33" rx="21" ry="11" fill="#eca944"/><path d="M18 30q12-8 26-2" stroke="#ffe2a6" stroke-width="3" fill="none" stroke-linecap="round"/>',
+bolita:'<circle cx="22" cy="38" r="12" fill="#c4741f"/><circle cx="21" cy="36" r="10" fill="#eca944"/><circle cx="43" cy="40" r="11" fill="#c4741f"/><circle cx="42" cy="38" r="9" fill="#eca944"/><circle cx="33" cy="24" r="11" fill="#c4741f"/><circle cx="32" cy="22" r="9" fill="#eca944"/><circle cx="29" cy="19" r="2.5" fill="#ffe2a6"/>',
+fuente:'<rect x="10" y="24" width="44" height="28" rx="4" fill="#e7ad45"/><rect x="10" y="20" width="44" height="10" rx="4" fill="#b8651b"/><g fill="#fff2c8"><circle cx="20" cy="40" r="3"/><circle cx="36" cy="44" r="2.5"/><circle cx="45" cy="36" r="2"/></g>',
+palo:'<line x1="6" y1="58" x2="58" y2="6" stroke="#7a4a22" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-45 32 32)"><rect x="12" y="23" width="38" height="18" rx="9" fill="#c4741f"/><rect x="12" y="23" width="38" height="13" rx="6.5" fill="#eca944"/><path d="M20 23v18M28 23v18M36 23v18M44 23v18" stroke="#b8651b" stroke-width="2"/></g>',
+palito:'<g stroke-linecap="round"><path d="M12 22h40M10 32h42M14 42h38" stroke="#c4741f" stroke-width="8"/><path d="M12 21h40M10 31h42M14 41h38" stroke="#eca944" stroke-width="4"/></g>',
+disco:'<ellipse cx="32" cy="38" rx="25" ry="13" fill="#b8651b"/><ellipse cx="32" cy="35" rx="24" ry="12" fill="#f1c56b"/><g fill="#c4741f"><circle cx="22" cy="33" r="2"/><circle cx="38" cy="38" r="2.5"/><circle cx="42" cy="31" r="1.8"/><circle cx="29" cy="40" r="1.5"/></g>'};
+const ico=s=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[s]}</svg>`;
+const st={q:'',f:'all',fac:{},chk:{}};let mix=true;
+let fav=[],prices={},mult=3,extra=20,desc=0,pvm={},bag={id:'chipa-congelada',n:24,env:300,pv:0,q:20};const nu={};
+try{fav=JSON.parse(localStorage.getItem('chipa-fav')||'[]');prices=JSON.parse(localStorage.getItem('chipa-precios-ars')||'{}');mult=+localStorage.getItem('chipa-mult')||3;mix=localStorage.getItem('chipa-mix')!=='py';const o=JSON.parse(localStorage.getItem('chipa-venta')||'{}');extra=o.extra??20;desc=o.desc??0;pvm=o.pvm||{};bag=Object.assign(bag,o.bag||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('chipa-fav',JSON.stringify(fav));localStorage.setItem('chipa-precios-ars',JSON.stringify(prices));localStorage.setItem('chipa-mult',String(mult));localStorage.setItem('chipa-mix',mix?'ar':'py');localStorage.setItem('chipa-venta',JSON.stringify({extra,desc,pvm,bag}))}catch(e){}};
+const pr=k=>prices[k]??P[k][2];
+const gs=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const r500=n=>Math.ceil(n/100)*100;
+const ings=r=>mix?r.i.flatMap(x=>x[3]==='queso'&&/Paraguay/.test(x[0])?[['Queso cremoso o mantecoso',x[1]*.6,'g','cremoso'],['Queso semiduro (Mar del Plata, pategrás)',x[1]*.3,'g','semiduro'],['Queso duro rallado (sardo, reggianito)',x[1]*.1,'g','duro']]:[x]):r.i;
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const half=x=>{const r=Math.round(x*2)/2,w=Math.floor(r);return (w||'')+(r%1?'½':'')||'0'};
+const fq=(q,u)=>{if(u==='u')return half(q);if(q>=1000)return (q/1000).toFixed(2).replace(/\.?0+$/,'').replace('.',',')+(u==='g'?' kg':' L');return (q<50?Math.round(q):Math.round(q/5)*5)+(u==='g'?' g':' ml')};
+const mins=s=>s>=60?Math.round(s/60)+' min':s+' s';
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const cost=r=>ings(r).reduce((a,x)=>a+(P[x[3]][1]==='u'?x[1]*pr(x[3]):x[1]/1000*pr(x[3])),0);
+const WU={huevo:50,choclo:130};
+const kgU=r=>ings(r).reduce((a,x)=>a+(x[2]==='u'?x[1]*(WU[x[3]]||50):x[1]),0)*.88/r.r/1000;
+const V=r=>{const cu=cost(r)*(1+extra/100)/r.r,sug=r500(cu*mult),pv=pvm[r.id]||sug,k=kgU(r),doc=r500(pv*12*(1-desc/100)),kg=r500(pv/k);return{cu,sug,pv,k,doc,kg,gu:pv-cu,gd:doc-cu*12,gk:kg-cu/k,m:(pv-cu)/pv*100}};
+const pct=n=>Math.round(n)+' %';
+function calcOut(r){const v=V(r),n=nu[r.id]||r.r,neg=v.gu<0;
+return `<table class="tbl"><thead><tr><th></th><th class="n">Unidad</th><th class="n">Docena</th><th class="n">Kg</th></tr></thead><tbody>
+<tr><td>Precio</td><td class="n"><b>${gs(v.pv)}</b></td><td class="n"><b>${gs(v.doc)}</b></td><td class="n"><b>${gs(v.kg)}</b></td></tr>
+<tr><td>Costo</td><td class="n">${gs(v.cu)}</td><td class="n">${gs(v.cu*12)}</td><td class="n">${gs(v.cu/v.k)}</td></tr>
+<tr><td>Ganancia</td><td class="n gan${neg?' neg':''}">${gs(v.gu)}</td><td class="n gan${v.gd<0?' neg':''}">${gs(v.gd)}</td><td class="n gan${v.gk<0?' neg':''}">${gs(v.gk)}</td></tr></tbody></table>
+<p class="res">Vendiendo <b>${n}</b> unidades facturás <b>${gs(v.pv*n)}</b>, gastás <b>${gs(v.cu*n)}</b> y ganás <b class="gan${neg?' neg':''}">${gs(v.gu*n)}</b>. Margen: <b>${pct(v.m)}</b>.</p>
+<p class="note">Cada unidad pesa unos ${Math.round(v.k*1000)} g ya horneada${desc?`; la docena tiene ${desc} % de descuento`:''}. El costo incluye ${extra} % de gastos extra (gas, luz, empaque).</p>`}
+function bolsaOut(){const r=R.find(x=>x.id===bag.id)||R[0],v=V(r),g=v.k/.88*1000*bag.n,co=v.cu*bag.n+bag.env,sug=r500(co*mult),pv=bag.pv||sug,ga=pv-co;
+return `<table class="tbl"><tbody><tr><td>Peso de la bolsa (crudo)</td><td class="n">${Math.round(g)} g</td></tr><tr><td>Costo de la bolsa (chipas + envase)</td><td class="n">${gs(co)}</td></tr><tr><td>Precio sugerido (×${mult})</td><td class="n">${gs(sug)}</td></tr><tr><td><b>Tu precio por bolsa</b></td><td class="n"><b>${gs(pv)}</b></td></tr><tr><td>Precio por kg</td><td class="n">${gs(r500(pv/g*1000))}</td></tr><tr><td>Ganancia por bolsa</td><td class="n gan${ga<0?' neg':''}">${gs(ga)}</td></tr><tr><td>Margen</td><td class="n">${pct(ga/pv*100)}</td></tr></tbody></table>
+<p class="res">Vendiendo <b>${bag.q}</b> bolsas facturás <b>${gs(pv*bag.q)}</b> y ganás <b class="gan${ga<0?' neg':''}">${gs(ga*bag.q)}</b>.</p>`}
+const LBL=`CHIPAS CONGELADAS – listas para hornear
+Modo de cocción: precalentá el horno a 200 °C. Colocá las chipas congeladas, SIN DESCONGELAR, en una placa separadas 3 cm. Horneá 20 a 25 minutos, hasta que estén doradas. Dejá entibiar 5 minutos.
+Conservar congelado a −18 °C. Una vez descongelado, no volver a congelar.
+Ingredientes: almidón de mandioca, queso, huevo, grasa de cerdo, manteca, leche, sal y anís. Contiene leche y huevo.
+Elaboración: __/__/____   Vence: __/__/____   Peso neto: ____ g`;
+const clock='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 6v3l2 1.5M6 1.5h4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+const app=document.getElementById('app'),ckEl=document.getElementById('ck'),pill=document.getElementById('pill');
+const FIL=[['all','Todas'],['trad','Tradicionales'],['palo','Al palo'],['comercial','Comerciales'],['pariente','Parientes'],['fav','Favoritas']];
+function homeHTML(){return `<section class="band hero"><div class="wrap hgrid"><div>
+<h1>Chipas, de la tatakua a la chipería</h1>
+<p>${R.length} recetas con su paso a paso: la rosca de almidón, chipa guasu, so’o, kavure, mbocá, manduvi, pirú, el lote comercial y sus parientes de mesa. Ajustá cantidades, elegí queso Paraguay o una mezcla de quesos argentinos, cociná con temporizador y calculá costos en pesos.</p>
+<div class="search"><input id="q" type="search" placeholder="Buscar: maní, palo, choclo…" aria-label="Buscar recetas" value="${esc(st.q)}"></div></div>
+<svg viewBox="0 0 360 230" role="img" aria-label="Canasto con chipas sobre hoja de banano"><path d="M10 200C70 150 260 120 352 170C290 214 90 232 10 200Z" fill="#2f7d3c"/><path d="M14 199C120 170 250 160 348 171" stroke="#8fd19a" stroke-width="2" fill="none"/><path d="M30 196c40-6 90-10 140-10" stroke="#1d5a2b" stroke-width="1.5" fill="none" opacity=".6"/>
+<use href="#ring" transform="translate(110 110) scale(1.05)"/><use href="#ring" transform="translate(188 98) scale(1.1)"/><use href="#ring" transform="translate(255 118) scale(1)"/><use href="#ring" transform="translate(150 70) scale(.95)"/><use href="#ring" transform="translate(222 58) scale(.9)"/>
+<path d="M58 128h244l-26 74H84Z" fill="#8a5426"/><path d="M58 128h244l-4 12H62Z" fill="#b0743b"/><g stroke="#6a3c17" stroke-width="2" opacity=".7"><path d="M66 152h228M74 170h212M80 188h200"/></g><g stroke="#c89356" stroke-width="2" opacity=".55"><path d="M100 140l6 62M140 140l3 62M180 140v62M220 140l-3 62M260 140l-6 62"/></g>
+<path d="M58 128q122-26 244 0" fill="none" stroke="#e9d6b8" stroke-width="7" stroke-linecap="round"/><path d="M58 128q122-26 244 0" fill="none" stroke="#d1462f" stroke-width="7" stroke-dasharray="10 10" stroke-linecap="butt"/></svg>
+</div></section>
+<section class="band"><div class="wrap"><div class="chips" role="group" aria-label="Filtrar">${FIL.map(f=>`<button data-f="${f[0]}" aria-pressed="${st.f===f[0]}">${f[1]}</button>`).join('')}</div><div id="grid" class="grid"></div></div></section>`}
+function grid(){const q=norm(st.q.trim());const L=R.filter(r=>(st.f==='all'||(st.f==='fav'?fav.includes(r.id):r.c.includes(st.f)))&&(!q||norm(r.n+' '+r.gn+' '+r.d+' '+r.i.map(x=>x[0]).join(' ')).includes(q)));
+document.getElementById('grid').innerHTML=L.length?L.map(r=>`<a class="card" href="#${r.id}">${ico(r.sh)}<div><h3>${r.n}${fav.includes(r.id)?' ★':''}</h3><p>${r.gn}</p><p class="m">${r.t} · ${r.r} ${r.ru}</p></div></a>`).join(''):`<p class="empty">${st.f==='fav'?'Todavía no guardaste favoritas. Abrí una receta y tocá “Guardar”.':'No hay recetas con esa búsqueda.'}</p>`}
+function detail(r){const f=st.fac[r.id]||1,c=cost(r)*f,u=Math.max(1,Math.round(r.r*f)),per=c/u,fv=fav.includes(r.id);
+return `<article class="band"><div class="wrap"><a class="back" href="#inicio">← Todas las recetas</a>
+<div class="dh"><div class="dico">${ico(r.sh)}</div><div><p class="tags">${r.c.map(k=>CAT[k]).join(' · ')}</p><h1>${r.n}</h1><p class="gn">${r.gn}</p></div></div>
+<p class="lead">${r.d}</p>
+<div class="meta"><span><b>${r.t}</b> en total</span><span>Rinde <b>${u}</b> ${r.ru}</span><button data-fav="${r.id}" aria-pressed="${fv}">${fv?'★ En favoritas':'☆ Guardar'}</button></div>
+<div class="cols"><section class="ing"><h2>Ingredientes</h2>
+<div class="fac" role="group" aria-label="Multiplicar receta">${[.5,1,2,3].map(x=>`<button data-fac="${x}" aria-pressed="${f===x}">×${x===.5?'½':x}</button>`).join('')}</div>
+<div class="fac" role="group" aria-label="Queso"><button data-mix="ar" aria-pressed="${mix}">Mezcla de quesos</button><button data-mix="py" aria-pressed="${!mix}">Queso Paraguay</button></div>
+<ul>${ings(r).map((x,k)=>`<li><label><input type="checkbox" data-ci="${r.id}:${k}" ${st.chk[r.id+':'+k]?'checked':''}><span class="q">${fq(x[1]*f,x[2])}</span><span>${x[0]}${x[4]?` <small>(${x[4]})</small>`:''}</span></label></li>`).join('')}</ul>
+<div class="cost"><h3>Calculadora de venta</h3><p class="note">Ingredientes de este lote: <b>${gs(c)}</b></p><label class="fl">Tu precio por unidad<input type="number" inputmode="numeric" min="0" step="50" data-pv="${r.id}" value="${pvm[r.id]||''}" placeholder="${V(r).sug}" aria-label="Precio de venta por unidad"></label><p class="note">Vacío = sugerido (costo ×${mult}).</p><label class="fl">Unidades a vender<input type="number" inputmode="numeric" min="1" data-nu="${r.id}" value="${nu[r.id]||r.r}" aria-label="Unidades a vender"></label><div id="calc">${calcOut(r)}</div><p class="note">Precios de ingredientes aproximados, de ejemplo. <a href="#comercial">Cargá los tuyos y ajustá gastos</a>.</p></div></section>
+<section class="steps"><div class="sh"><h2>Paso a paso</h2><button class="cta" data-ck="${r.id}">Modo cocina</button></div>
+<ol>${r.s.map((x,k)=>`<li><p>${x[0]}</p>${x[1]?`<button class="tmb" data-tm="${r.id}:${k}">${clock} Temporizador · ${mins(x[1])}</button>`:''}</li>`).join('')}</ol>
+${r.tp?`<h3>Secretos de chipera</h3><ul class="tips">${r.tp.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+${r.v?`<h3>Variantes</h3><ul class="tips">${r.v.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+</section></div></div></article>`}
+function ctab(){return `<div class="scroll"><table class="tbl"><thead><tr><th>Receta</th><th class="n">Costo c/u</th><th class="n">Precio c/u</th><th class="n">Docena</th><th class="n">Kg</th><th class="n">Ganancia c/u</th><th class="n">Margen</th></tr></thead><tbody>${R.map(r=>{const v=V(r);return `<tr><td><a href="#${r.id}">${r.n}</a></td><td class="n">${gs(v.cu)}</td><td class="n"><b>${gs(v.pv)}</b></td><td class="n">${gs(v.doc)}</td><td class="n">${gs(v.kg)}</td><td class="n gan${v.gu<0?' neg':''}">${gs(v.gu)}</td><td class="n">${pct(v.m)}</td></tr>`}).join('')}</tbody></table></div><p class="note">Para fijar tu propio precio de una receta, abrila y cargalo en su calculadora.</p>`}
+function comercial(){return `<section class="band"><div class="wrap"><h1>Chipa para vender</h1><p class="lead">Cargá tus precios de compra en pesos y el multiplicador que usás: todas las recetas recalculan su costo y precio sugerido.</p>
+<div class="cols"><section class="ing"><h2>Tus precios</h2><table class="tbl"><tbody>${Object.entries(P).map(([k,v])=>`<tr><td>${v[0]} <small>por ${v[1]==='u'?'unidad':v[1]}</small></td><td class="n"><input type="number" inputmode="numeric" min="0" step="100" data-pk="${k}" value="${pr(k)}" aria-label="Precio de ${v[0]}"></td></tr>`).join('')}
+<tr><td><b>Gastos extra</b> <small>% sobre ingredientes: gas, luz, empaque</small></td><td class="n"><input type="number" min="0" step="1" id="extra" value="${extra}" aria-label="Gastos extra en porcentaje"></td></tr><tr><td><b>Multiplicador</b> <small>costo × N = precio sugerido</small></td><td class="n"><input type="number" min="1" step="0.1" id="mult" value="${mult}" aria-label="Multiplicador"></td></tr><tr><td><b>Descuento por docena</b> <small>%</small></td><td class="n"><input type="number" min="0" max="50" step="1" id="desc" value="${desc}" aria-label="Descuento por docena"></td></tr></tbody></table>
+<p class="note">Los precios iniciales son aproximados y de ejemplo: con la inflación cambian rápido, así que reemplazalos por los de tu proveedor. Con multiplicador ×3, dos tercios del precio quedan como ganancia: con eso se paga tu trabajo y el negocio.</p><button id="reset">Volver a los precios de ejemplo</button></section>
+<section><h2>Costo por receta</h2><div id="ctab">${ctab()}</div></section></div>
+<h2 style="margin-top:36px" id="congeladas">Chipas congeladas en bolsa</h2><p class="lead">Calculá el precio de una bolsa de chipas crudas congeladas para que el cliente las hornee. Receta y paso a paso en <a href="#chipa-congelada">Chipas congeladas para vender</a>.</p>
+<div class="cols"><section class="ing"><h3 style="margin-top:0">Armá tu bolsa</h3>
+<label class="fl">Receta<select id="bid" aria-label="Receta de la bolsa">${R.filter(r=>!['fuente','disco'].includes(r.sh)).map(r=>`<option value="${r.id}" ${r.id===bag.id?'selected':''}>${r.n}</option>`).join('')}</select></label>
+<label class="fl">Unidades por bolsa<input type="number" min="1" id="bn" value="${bag.n}" aria-label="Unidades por bolsa"></label>
+<label class="fl">Envase y etiqueta ($ por bolsa)<input type="number" min="0" step="50" id="benv" value="${bag.env}" aria-label="Costo de envase"></label>
+<label class="fl">Tu precio por bolsa<input type="number" min="0" step="100" id="bpv" value="${bag.pv||''}" placeholder="sugerido" aria-label="Precio por bolsa"></label>
+<label class="fl">Bolsas a vender<input type="number" min="1" id="bq" value="${bag.q}" aria-label="Bolsas a vender"></label>
+<div id="bolsa">${bolsaOut()}</div></section>
+<section><h3 style="margin-top:0">Texto para la etiqueta</h3><pre class="lbl">${LBL}</pre><button id="copy">Copiar texto</button> <span id="cmsg" class="note" role="status"></span>
+<p class="note">Ajustá los ingredientes a tu receta real. El rótulo para vender en comercios lleva además el RNE y el RNPA, y la información nutricional.</p></section></div>
+<div class="cgrid">
+<div class="box"><h3>Conservación</h3><ul><li>Horneadas: lo ideal es venderlas el mismo día. Al día siguiente, regeneralas 4–5 min a 180 °C.</li><li>Crudas congeladas: hasta unos 3 meses a −18 °C en bolsa bien cerrada. Se hornean sin descongelar, 3–5 min más.</li><li>Cadena de frío: freezer, transporte y heladera del comercio siempre a −18 °C.</li><li>Chipa pirú: varias semanas en frasco o bolsa hermética.</li><li>Chipa guasu y sopa: en heladera 3 días; calentá por porción.</li></ul></div>
+<div class="box"><h3>Peso y rendimiento</h3><ul><li>Porcioná siempre con balanza: 60–70 g para chipa de venta, 15–20 g para chipa’i.</li><li>La masa pierde algo de peso en el horno: pesá una chipa cocida de cada lote para controlar.</li><li>Registrá kilos de almidón usados y unidades obtenidas, por lote.</li></ul></div>
+<div class="box"><h3>Calidad pareja</h3><ul><li>Mismo proveedor de almidón y queso: cambian mucho la absorción de leche.</li><li>Ajustá la leche al final, nunca de una vez.</li><li>Horno precalentado de verdad y placas rotadas a mitad de cocción.</li></ul></div>
+<div class="box"><h3>Higiene y habilitación</h3><ul><li>Cofia, manos lavadas, superficies limpias y huevos frescos y refrigerados.</li><li>Rotulá lo congelado con producto y fecha.</li><li>Para vender envasado o en comercios, necesitás inscribir el establecimiento (RNE) y el producto (RNPA) ante la bromatología de tu provincia; consultá también a tu municipio.</li></ul></div>
+</div></div></section>`}
+function render(scroll){const h=location.hash.slice(1),r=R.find(x=>x.id===h);
+if(r)app.innerHTML=detail(r);else if(h==='comercial')app.innerHTML=comercial();else{app.innerHTML=homeHTML();grid()}
+document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(h==='comercial'?'comercial':'inicio')));
+document.title=r?r.n+' · Chipas':'Chipas del Paraguay';if(scroll)window.scrollTo(0,0)}
+let ck=null;
+function renderCk(){const r=R.find(x=>x.id===ck.r),s=r.s[ck.i],last=ck.i===r.s.length-1;
+ckEl.innerHTML=`<div class="ckin"><div class="ckt"><span>${r.n}</span><button data-ckx>Cerrar</button></div><p class="ckn">Paso ${ck.i+1} de ${r.s.length}</p><div class="bar"><i style="width:${(ck.i+1)/r.s.length*100}%"></i></div><p class="cks">${s[0]}</p>${s[1]?`<button class="big" data-tm="${r.id}:${ck.i}">${clock} Iniciar temporizador · ${mins(s[1])}</button>`:''}<div class="ckb"><button data-ckp ${ck.i?'':'disabled'}>Anterior</button><button class="cta" data-ckn>${last?'Terminar':'Siguiente'}</button></div></div>`}
+function closeCk(){ck=null;ckEl.hidden=true;document.body.style.overflow=''}
+let tm=null,ac=null;
+function beep(){if(!ac)return;try{for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=880;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)}}catch(e){}}
+function tick(){if(!tm)return;const left=Math.max(0,Math.round((tm.end-Date.now())/1000));pill.hidden=false;pill.classList.toggle('done',!left);pill.innerHTML=`<b>${left?mmss(left):'¡Listo!'}</b><span>${tm.lab}</span><small>${left?'Tocá para cancelar':'Tocá para cerrar'}</small>`;if(!left){clearInterval(tm.iv);if(!tm.done){tm.done=1;beep()}}}
+function startTm(id,k){const r=R.find(x=>x.id===id),s=r.s[k];try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+if(tm)clearInterval(tm.iv);tm={end:Date.now()+s[1]*1000,lab:r.n+' · paso '+(k+1)};tm.iv=setInterval(tick,500);tick()}
+pill.addEventListener('click',()=>{if(tm)clearInterval(tm.iv);tm=null;pill.hidden=true});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.f){st.f=d.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===st.f));grid()}
+else if(d.fac){st.fac[location.hash.slice(1)]=+d.fac;render(false)}
+else if(d.fav){const i=fav.indexOf(d.fav);i<0?fav.push(d.fav):fav.splice(i,1);save();render(false)}
+else if(d.ck){ck={r:d.ck,i:0};renderCk();ckEl.hidden=false;document.body.style.overflow='hidden';ckEl.querySelector('[data-ckn]').focus()}
+else if('ckx' in d)closeCk();
+else if('ckn' in d){const r=R.find(x=>x.id===ck.r);if(ck.i<r.s.length-1){ck.i++;renderCk()}else closeCk()}
+else if('ckp' in d){if(ck.i>0){ck.i--;renderCk()}}
+else if(d.tm){const[a,k]=d.tm.split(':');startTm(a,+k)}
+else if(d.mix){mix=d.mix==='ar';save();render(false)}
+else if(b.id==='copy'){const m=document.getElementById('cmsg');navigator.clipboard.writeText(LBL).then(()=>m.textContent='Copiado.',()=>m.textContent='No se pudo copiar: seleccioná el texto a mano.')}
+else if(b.id==='reset'){prices={};mult=3;extra=20;desc=0;save();render(false)}});
+document.addEventListener('keydown',e=>{if(!ck)return;if(e.key==='Escape')closeCk();else if(e.key==='ArrowRight')ckEl.querySelector('[data-ckn]')?.click();else if(e.key==='ArrowLeft')ckEl.querySelector('[data-ckp]:not([disabled])')?.click()});
+document.addEventListener('input',e=>{const t=e.target;
+if(t.id==='q'){st.q=t.value;grid()}
+else if(t.dataset.pk){const v=parseFloat(t.value);if(v>=0)prices[t.dataset.pk]=v;else delete prices[t.dataset.pk];save();document.getElementById('ctab').innerHTML=ctab()}
+else if(t.id==='mult'||t.id==='extra'||t.id==='desc'){const v=parseFloat(t.value);if(t.id==='mult'&&v>=1)mult=v;else if(t.id==='extra'&&v>=0)extra=v;else if(t.id==='desc'&&v>=0&&v<100)desc=v;else return;save();document.getElementById('ctab').innerHTML=ctab()}
+else if(['bn','benv','bpv','bq'].includes(t.id)){const v=parseFloat(t.value);if(t.id==='bn'&&v>=1)bag.n=Math.round(v);else if(t.id==='benv'&&v>=0)bag.env=v;else if(t.id==='bpv')bag.pv=v>0?v:0;else if(t.id==='bq'&&v>=1)bag.q=Math.round(v);else return;save();document.getElementById('bolsa').innerHTML=bolsaOut()}
+else if(t.dataset.pv||t.dataset.nu){const id=t.dataset.pv||t.dataset.nu,v=parseFloat(t.value),r=R.find(x=>x.id===id);if(t.dataset.pv){if(v>0)pvm[id]=v;else delete pvm[id];save()}else if(v>0)nu[id]=Math.round(v);document.getElementById('calc').innerHTML=calcOut(r)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='bid'){bag.id=t.value;save();document.getElementById('bolsa').innerHTML=bolsaOut()}if(t.dataset.ci)st.chk[t.dataset.ci]=t.checked});
+window.addEventListener('hashchange',()=>{closeCk();render(true)});
+render(false);
+}
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano asador de chipa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4b400">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plano de taller, claro y práctico, para llevar al herrero
+IDEA: la hoja de plano del herrero: vistas acotadas, cotas en cm, lista de corte
+PICTURE: tres vistas dibujadas a escala: planta, frente de la transmisión y corte lateral
+COLOUR: amarillo choclo de la app de chipas, tinta grafito, brasa naranja, madera clara
+TYPE: Rubik 700 + Nunito Sans; LAYOUT: banda de título, vista superior grande, luego frente y corte, materiales y armado */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#17100a);--ink:light-dark(#2b1a0e,#f6ead6);--mut:light-dark(#6d5843,#c2b097);--corn:light-dark(#f4b400,#33240f);--cink:light-dark(#2b1a0e,#ffd35c);--card:light-dark(#ffffff,#211810);--line:light-dark(#ecdcbf,#3b2c1c);--leaf:light-dark(#1d6a38,#78d091);--soft:light-dark(#fff3cf,#2c2012);--metal:light-dark(#3d4146,#9aa3ab);--wood:light-dark(#e8cf9e,#cfae74);--fire:#e8562a;--dim:light-dark(#1d6a38,#78d091)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5.5vw,48px)}h2{font-size:26px;margin-bottom:10px}h3{font-size:18px;margin:0 0 8px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--corn);color:var(--cink)}.top p{max-width:62ch;font-size:17px;margin:12px 0 0}
+.scroll{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:4px}.scroll a{flex:none;color:inherit;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:999px;background:#ffffff55}
+.sheet{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:clamp(12px,2vw,24px);margin-bottom:22px}
+.sheet svg{width:100%;height:auto;display:block}
+.cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}.cap small{color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+svg text{font-family:"Nunito Sans",sans-serif;fill:var(--ink)}
+.ln{stroke:var(--ink);fill:none;stroke-width:2}.mt{fill:var(--metal)}.wd{fill:var(--wood);stroke:#8a6a35;stroke-width:1}
+.dm{stroke:var(--dim);stroke-width:1.5;fill:none}.dt{fill:var(--dim);font-weight:700}
+.ch{fill:#e9a640;stroke:#a8540f;stroke-width:1.5}.ck{stroke:var(--metal);stroke-width:3.5;fill:none;stroke-dasharray:5 3}
+.br{fill:#c0634a;stroke:#7c3624;stroke-width:1}.co{fill:var(--fire)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-family:Rubik;font-weight:500}.n{text-align:right;white-space:nowrap}
+ol.st{counter-reset:s;list-style:none;padding:0;margin:0}ol.st>li{counter-increment:s;position:relative;padding:12px 0 12px 50px;border-bottom:1px solid var(--line)}
+ol.st>li::before{content:counter(s);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;background:var(--corn);color:var(--cink);font:700 17px/36px Rubik;text-align:center}
+.box{background:var(--soft);border-radius:18px;padding:18px}.box ul{margin:0;padding-left:18px}.box li{margin:5px 0}
+.warn{border-left:5px solid var(--fire)}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Asador giratorio de chipa al palo</h1>
+<p>Plano orientativo de una batea para brasas con 7 palos que gira un motorreductor con cadena. Sirve para chipa kavure y mbocá. Todas las medidas están en centímetros y se pueden adaptar.</p>
+<nav class="scroll" aria-label="Secciones"><a href="index.html">← Recetas</a><a href="#planta">Vista superior</a><a href="#frente">Transmisión</a><a href="#corte">Corte lateral</a><a href="#materiales">Materiales</a><a href="#armado">Armado</a><a href="#seguridad">Seguridad</a></nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section class="sheet" id="planta"><div class="cap"><h2>1 · Vista superior</h2><small>Medidas en cm</small></div><svg id="s1" viewBox="0 0 600 640" role="img" aria-label="Vista superior del asador: batea de 70 por 50 cm con 7 palos separados 9 cm"></svg></section>
+<div class="two">
+<section class="sheet" id="frente"><div class="cap"><h2>2 · Frente de la transmisión</h2><small>Visto desde el lado del motor</small></div><svg id="s2" viewBox="0 0 470 590" role="img" aria-label="Vista frontal con piñones, cadena, tensor y motor"></svg></section>
+<section class="sheet" id="corte"><div class="cap"><h2>3 · Corte lateral</h2><small>A lo largo de un palo</small></div><svg id="s3" viewBox="0 0 500 590" role="img" aria-label="Corte lateral con altura de los palos sobre la brasa"></svg></section>
+</div>
+
+<section id="materiales" style="margin-top:20px"><h2>Materiales</h2>
+<table class="stack"><thead><tr><th>Pieza</th><th>Material</th><th class="n">Cant.</th><th>Medida</th></tr></thead><tbody>
+<tr><td>Fondo de la batea</td><td>Chapa negra de 3 mm (2 mm si es liviano)</td><td class="n">1</td><td>70 × 50</td></tr>
+<tr><td>Laterales largos</td><td>Chapa negra de 3 mm</td><td class="n">2</td><td>70 × 30</td></tr>
+<tr><td>Laterales cortos (motriz y libre)</td><td>Chapa negra de 3 mm</td><td class="n">2</td><td>50 × 30</td></tr>
+<tr><td>Marco superior y apoyos</td><td>Ángulo 1¼" × ⅛"</td><td class="n">—</td><td>≈ 2,5 m</td></tr>
+<tr><td>Patas</td><td>Caño estructural 30 × 30 × 1,6 mm</td><td class="n">4</td><td>65 de largo</td></tr>
+<tr><td>Travesaños de patas</td><td>Caño 20 × 20 o ángulo</td><td class="n">4</td><td>≈ 2,4 m en total</td></tr>
+<tr><td>Porta-palos (giran)</td><td>Caño redondo 1" (pared 2 mm)</td><td class="n">7</td><td>15 de largo</td></tr>
+<tr><td>Bujes en la pared motriz</td><td>Caño 1¼" (o rulemanes con soporte de 25 mm)</td><td class="n">7</td><td>4 de largo</td></tr>
+<tr><td>Muescas del lado libre</td><td>Planchuela 1¼" × ⅛" con 7 cortes en U</td><td class="n">1</td><td>50</td></tr>
+<tr><td>Piñones</td><td>Piñón de bicicleta de 18 dientes (paso ½")</td><td class="n">9</td><td>7 palos + motor + tensor</td></tr>
+<tr><td>Cadena</td><td>Cadena de bicicleta ½" × ⅛"</td><td class="n">1</td><td>≈ 1,6 m</td></tr>
+<tr><td>Palos</td><td>Madera dura sin pintar ni barnizar, Ø 25 mm</td><td class="n">7 + repuesto</td><td>85 de largo</td></tr>
+<tr><td>Traba de cada palo</td><td>Tuerca soldada + tornillo mariposa M6</td><td class="n">7</td><td>—</td></tr>
+<tr><td>Motor</td><td>Motorreductor 220 V, salida 4–6 rpm, 25–50 W</td><td class="n">1</td><td>Con soporte y piñón</td></tr>
+<tr><td>Electricidad</td><td>Caja metálica, interruptor con luz, cable con tierra, ficha</td><td class="n">1</td><td>—</td></tr>
+<tr><td>Fondo refractario</td><td>Ladrillo refractario 23 × 11,4 × 6,4</td><td class="n">12</td><td>Cubre 70 × 46</td></tr>
+<tr><td>Terminación</td><td>Pintura para alta temperatura</td><td class="n">1</td><td>Aerosol o lata chica</td></tr>
+</tbody></table>
+<p class="note">Con piñones de 18 dientes en el motor y en los palos, los palos giran a la misma velocidad que el motor. Si conseguís un motor más rápido (por ejemplo 12 rpm), usá un piñón chico en el motor o uno grande en el tensor para bajar la velocidad.</p>
+</section>
+
+<section id="armado" class="two" style="margin-top:28px">
+<div><h2>Armado paso a paso</h2><ol class="st">
+<li>Cortá y soldá la batea: fondo y cuatro laterales de 30 cm de alto. Hacé 6 agujeros de Ø 2 cm en cada lateral largo, a 8 cm del fondo, para que entre aire a la brasa.</li>
+<li>Soldá el marco de ángulo en el borde superior y las 4 patas de 65 cm, con travesaños a 15 cm del piso.</li>
+<li>En el lateral motriz, marcá 7 centros a 4 cm del borde superior y separados 9 cm (el primero a 8 cm de la esquina). Perforá y soldá los 7 bujes de caño 1¼".</li>
+<li>En el lateral libre, soldá la planchuela con 7 muescas en U a la misma altura y con los mismos centros, para apoyar la punta de los palos.</li>
+<li>Pasá cada porta-palos de caño 1" por su buje. Afuera, soldá un piñón de 18 dientes en cada uno y un anillo de tope del lado de adentro, para que no se salga.</li>
+<li>En cada porta-palos soldá una tuerca M6 y poné un tornillo mariposa: sirve para trabar el palo de madera y que gire junto con el caño.</li>
+<li>Abajo del primer piñón, a unos 14 cm, montá el motorreductor con su piñón. Abajo del último piñón, a unos 12 cm, montá el piñón tensor en una ranura para poder estirar la cadena.</li>
+<li>Pasá la cadena por arriba de los 7 piñones, bajala por el tensor y volvé por abajo al motor. Tensala apenas: tiene que tener 1 cm de juego. Agregá un cubrecadena de chapa.</li>
+<li>Poné la caja eléctrica del lado de afuera, lejos del calor, con interruptor y cable con tierra. Pedile a un electricista que haga la conexión.</li>
+<li>Colocá los ladrillos refractarios en el fondo, pintá el exterior con pintura de alta temperatura y hacé un primer fuego sin chipa para quemar la pintura.</li>
+</ol></div>
+<div>
+<div class="box"><h3>Cómo se usa</h3><ul>
+<li>Hacé la brasa aparte y pasala a la batea en una capa pareja, sin llama.</li>
+<li>Enroscá la masa en el centro del palo (unos 30 cm) y calzá el palo en su caño y su muesca. Ajustá el tornillo mariposa.</li>
+<li>Prendé el motor: a 4–6 rpm la chipa se dora pareja en 10–15 minutos.</li>
+<li>Para más o menos calor, agregá o sacá brasa: los palos quedan a unos 15–18 cm de la brasa.</li>
+<li>Remojá los palos antes de usarlos y tené un juego de repuesto para cargar mientras se asa el otro.</li></ul></div>
+<div class="box warn" id="seguridad" style="margin-top:16px"><h3>Seguridad</h3><ul>
+<li>Las medidas son orientativas: revisalas con tu herrero según los materiales que consiga.</li>
+<li>La conexión eléctrica tiene que tener descarga a tierra y la hace un electricista. El cable nunca pasa por encima ni cerca de la batea.</li>
+<li>Poné siempre un cubrecadena: la cadena y los piñones pueden atrapar dedos, pelo o ropa.</li>
+<li>Usá solo madera dura sin tratar, pintar ni barnizar en contacto con la masa.</li>
+<li>Si querés una versión a gas, el quemador y la instalación los tiene que hacer un gasista matriculado.</li>
+<li>Usalo al aire libre o bajo techo con buena ventilación: la brasa produce monóxido de carbono.</li></ul></div>
+</div></section>
+</div></main>
+<script>
+{
+const ns=(t,a,txt='')=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${txt}</${t}>`;
+const dimH=(x1,x2,y,t,up=true)=>`<path class="dm" d="M${x1} ${y}H${x2}M${x1} ${y-7}v14M${x2} ${y-7}v14"/><text class="dt" x="${(x1+x2)/2}" y="${up?y-9:y+24}" text-anchor="middle" font-size="20">${t}</text>`;
+const dimV=(x,y1,y2,t,right=true)=>`<path class="dm" d="M${x} ${y1}V${y2}M${x-7} ${y1}h14M${x-7} ${y2}h14"/><text class="dt" x="${right?x+10:x-10}" y="${(y1+y2)/2+7}" text-anchor="${right?'start':'end'}" font-size="20">${t}</text>`;
+const lab=(x,y,t,a='start')=>`<text x="${x}" y="${y}" font-size="19" text-anchor="${a}">${t}</text>`;
+const lead=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--mut)" stroke-width="1.2" fill="none"/><circle cx="${x1}" cy="${y1}" r="3" fill="var(--mut)"/>`;
+const K=[0,1,2,3,4,5,6];
+/* 1 · Vista superior, 6 unidades por cm */
+{const S=6,c=v=>v*S,y0=14,ys=k=>c(y0+8+9*k);let g='';
+g+=`<rect x="${c(21)}" y="${c(y0)}" width="${c(50)}" height="${c(70)}" fill="var(--soft)" class="ln" stroke-width="3"/>`;
+for(let i=0;i<4;i++)for(let j=0;j<6;j++)g+=`<rect x="${c(23+i*11.4)}" y="${c(y0+1+j*11.4)}" width="${c(11)}" height="${c(11)}" class="br" opacity=".45"/>`;
+K.forEach(k=>{const y=ys(k);g+=`<rect x="${c(6)}" y="${y-c(1.7)}" width="${c(15)}" height="${c(3.4)}" class="mt" rx="3"/><rect x="${c(19.5)}" y="${y-c(2.1)}" width="${c(3)}" height="${c(4.2)}" fill="var(--ink)" opacity=".7"/><rect x="${c(10)}" y="${y-c(1.25)}" width="${c(81)}" height="${c(2.5)}" class="wd" rx="4"/><rect x="${c(31)}" y="${y-c(2.3)}" width="${c(30)}" height="${c(4.6)}" class="ch" rx="12"/><rect x="${c(11.6)}" y="${y-c(3.65)}" width="5" height="${c(7.3)}" fill="var(--ink)"/>`});
+g+=`<path class="ck" d="M${c(12)+2} ${ys(0)-c(3.6)}V${ys(6)+c(3.6)}"/>`;
+g+=`<rect x="${c(70.5)}" y="${c(y0)}" width="${c(1.6)}" height="${c(70)}" fill="var(--ink)" opacity=".75"/>`;
+g+=`<rect x="${c(5)}" y="${c(y0+72)}" width="${c(15)}" height="${c(10)}" class="mt" rx="6"/><circle cx="${c(16)}" cy="${c(y0+77)}" r="7" fill="#d23a2a"/>`;
+g+=dimH(c(21),c(71),c(y0-3),'50')+dimH(c(10),c(91),c(4),'85 (palo)');
+g+=dimV(c(95),c(y0),c(y0+70),'70')+dimV(c(66),ys(5),ys(6),'9',false);
+g+=lab(c(1),c(y0-1.6),'Piñones')+lab(c(22),c(y0+75),'Motor y caja eléctrica')+lead(c(20),c(y0+77),c(21.5),c(y0+75));
+g+=lab(c(46),c(y0+80),'Zona de chipa: 30','middle')+lab(c(46),c(y0+84),'Muescas en U del lado libre →','middle');
+document.getElementById('s1').innerHTML=g;
+document.getElementById('s1').setAttribute('viewBox',`0 0 ${c(103)} ${c(y0+88)}`)}
+/* 2 · Frente de la transmisión, 5 unidades por cm */
+{const S=5,c=v=>v*S,X=12,T=14,ax=T+4,xs=k=>c(X+8+9*k),r=c(3.65);let g='';
+g+=`<rect x="${c(X)}" y="${c(T)}" width="${c(70)}" height="${c(30)}" fill="var(--soft)" class="ln" stroke-width="3"/>`;
+g+=`<rect x="${c(X)}" y="${c(T+30)}" width="${c(3)}" height="${c(65)}" class="mt"/><rect x="${c(X+67)}" y="${c(T+30)}" width="${c(3)}" height="${c(65)}" class="mt"/><rect x="${c(X)}" y="${c(T+80)}" width="${c(70)}" height="${c(2)}" class="mt"/>`;
+g+=`<path d="M0 ${c(T+95)}H${c(94)}" stroke="var(--mut)" stroke-width="2"/>`;
+const mx=xs(0),my=c(ax+14),tx=xs(6),ty=c(ax+12);
+g+=`<path class="ck" d="M${xs(0)} ${c(ax)-r}H${xs(6)}M${xs(6)+r} ${c(ax)}L${tx+r} ${ty}M${tx} ${ty+r}L${mx} ${my+c(2.5)}M${mx-c(2.5)} ${my}L${xs(0)-r} ${c(ax)}"/>`;
+K.forEach(k=>{g+=`<circle cx="${xs(k)}" cy="${c(ax)}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="3 2"/><circle cx="${xs(k)}" cy="${c(ax)}" r="${c(1.7)}" class="mt"/><circle cx="${xs(k)}" cy="${c(ax)}" r="${c(1.2)}" class="wd"/>`});
+g+=`<circle cx="${tx}" cy="${ty}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="3 2"/><rect x="${tx-c(.6)}" y="${ty-c(2.5)}" width="${c(1.2)}" height="${c(5)}" rx="3" fill="var(--mut)"/>`;
+g+=`<rect x="${mx-c(5)}" y="${my-c(1)}" width="${c(10)}" height="${c(9)}" class="mt" rx="5"/><circle cx="${mx}" cy="${my}" r="${c(2.5)}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="3 2"/><circle cx="${mx+c(3)}" cy="${my+c(5.5)}" r="6" fill="#d23a2a"/>`;
+g+=dimH(c(X),c(X+70),c(T-4),'70')+dimV(c(X+74),c(T),c(T+30),'30')+dimV(c(X+74),c(T+30),c(T+95),'65')+dimV(c(X+84),c(T),c(T+95),'95');
+g+=lab(xs(3),c(ax+9),'Cadena por arriba de los piñones','middle');
+g+=lab(c(X+4),c(T+36),'Motorreductor')+lead(mx,my+c(7),c(X+8),c(T+33))+lab(c(X+66),c(T+36),'Tensor con ranura','end')+lead(tx,ty+c(3.6),c(X+58),c(T+33));
+document.getElementById('s2').innerHTML=g;
+document.getElementById('s2').setAttribute('viewBox',`0 0 ${c(106)} ${c(T+98)}`)}
+/* 3 · Corte lateral, 5 unidades por cm */
+{const S=5,c=v=>v*S,T=14,ax=T+4;let g='';
+g+=`<path class="ln" stroke-width="3" d="M${c(21)} ${c(T)}V${c(T+30)}H${c(71)}V${c(T)}"/>`;
+for(let i=0;i<4;i++)g+=`<rect x="${c(21.5+i*12.3)}" y="${c(T+23.6)}" width="${c(12)}" height="${c(6.2)}" class="br"/>`;
+for(let i=0;i<14;i++)g+=`<ellipse cx="${c(24+i*3.4)}" cy="${c(T+22.2)}" rx="${c(1.8)}" ry="${c(1.3)}" class="co" opacity="${.6+(i%3)*.15}"/>`;
+g+=`<rect x="${c(6)}" y="${c(ax-1.7)}" width="${c(15)}" height="${c(3.4)}" class="mt" rx="3"/><rect x="${c(19.5)}" y="${c(ax-2.2)}" width="${c(3)}" height="${c(4.4)}" fill="var(--ink)"/>`;
+g+=`<rect x="${c(10)}" y="${c(ax-1.25)}" width="${c(81)}" height="${c(2.5)}" class="wd" rx="4"/><rect x="${c(31)}" y="${c(ax-2.3)}" width="${c(30)}" height="${c(4.6)}" class="ch" rx="11"/>`;
+g+=`<rect x="${c(11.6)}" y="${c(ax-3.65)}" width="5" height="${c(7.3)}" fill="var(--ink)"/><rect x="${c(15)}" y="${c(ax-3.5)}" width="${c(1.4)}" height="${c(1.8)}" fill="var(--ink)"/>`;
+g+=`<path d="M${c(70)} ${c(ax-3)}v${c(3)+c(1.3)}h${c(2)}v-${c(3)+c(1.3)}" stroke="var(--ink)" stroke-width="3" fill="none"/>`;
+g+=`<rect x="${c(21)}" y="${c(T+30)}" width="${c(3)}" height="${c(65)}" class="mt"/><rect x="${c(68)}" y="${c(T+30)}" width="${c(3)}" height="${c(65)}" class="mt"/><rect x="${c(21)}" y="${c(T+80)}" width="${c(50)}" height="${c(2)}" class="mt"/><path d="M0 ${c(T+95)}H${c(100)}" stroke="var(--mut)" stroke-width="2"/>`;
+g+=dimH(c(21),c(71),c(T-4),'50')+dimH(c(31),c(61),c(ax+4.5),'30 de chipa',false);
+g+=dimV(c(80),c(ax),c(T+21),'15–18',true)+dimV(c(80),c(T+23.6),c(T+30),'6',true)+dimV(c(16),c(T+30),c(T+95),'65',false);
+g+=lab(c(1),c(T-0.8),'Tornillo mariposa')+lead(c(15.7),c(ax-3.5),c(12),c(T-0.3));
+g+=lab(c(46),c(T+36),'Ladrillo refractario','middle')+lab(c(72),c(ax-5),'Muesca U');
+document.getElementById('s3').innerHTML=g;
+document.getElementById('s3').setAttribute('viewBox',`0 0 ${c(100)} ${c(T+98)}`)}
+}
+</script>
+</body>
+</html>
